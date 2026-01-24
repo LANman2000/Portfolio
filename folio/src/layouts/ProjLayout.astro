@@ -1,0 +1,23 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+const { title, description, tech = [] } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="space-y-6">
+    <h1 class="text-3xl font-bold text-[#64ffda]">{title}</h1>
+
+    {tech.length > 0 && (
+      <ul class="flex flex-wrap gap-2 text-sm text-[#64ffda]">
+        {tech.map(t => (
+          <li class="border border-[#64ffda] px-2 py-1 rounded">{t}</li>
+        ))}
+      </ul>
+    )}
+
+    <div class="prose prose-invert max-w-none">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

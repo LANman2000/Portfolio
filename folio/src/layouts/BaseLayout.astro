@@ -1,0 +1,17 @@
+---
+import "../styles/global.css";
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+
+<body class="bg-[#0a192f] text-[#ccd6f6] font-sans">
+    <main class="max-w-5xl mx-auto px-4 py-12">
+      <slot />
+    </main>
+  </body>
+</html>
